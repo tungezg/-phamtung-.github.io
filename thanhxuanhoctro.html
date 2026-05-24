@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thanh Xuân Học Trò - Kỉ Niệm Một Thời</title>
+  <meta name="description" content="Trang web lưu giữ kỉ niệm tuổi học trò đẹp nhất">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Quicksand:wght@300;400;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box
+    }
+
+    :root {
+      --primary: #e8a0bf;
+      --secondary: #7c3aed;
+      --accent: #f59e0b;
+      --dark: #1a1a2e;
+      --glass: rgba(255, 255, 255, 0.08)
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: var(--dark);
+      color: #fff;
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw
+    }
+
+    /* NAV */
+    #nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      padding: 16px;
+      background: rgba(26, 26, 46, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06)
+    }
+
+    .nav-btn {
+      padding: 10px 22px;
+      border: none;
+      border-radius: 30px;
+      background: var(--glass);
+      color: #ccc;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: .35s;
+      border: 1px solid transparent;
+      position: relative;
+      overflow: hidden
+    }
+
+    .nav-btn:hover,
+    .nav-btn.active {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #fff;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(232, 160, 191, 0.35);
+      border-color: rgba(255, 255, 255, 0.15)
+    }
+
+    /* PAGES */
+    .page {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .7s ease, transform .7s ease;
+      transform: scale(0.92) translateY(30px);
+      padding-top: 70px;
+      overflow-y: auto
+    }
+
+    .page.active {
+      opacity: 1;
+      visibility: visible;
+      transform: scale(1) translateY(0)
+    }
+
+    .page.exit-left {
+      opacity: 0;
+      transform: translateX(-60px) scale(0.93);
+      filter: blur(4px)
+    }
+
+    .page.exit-right {
+      opacity: 0;
+      transform: translateX(60px) scale(0.93);
+      filter: blur(4px)
+    }
+
+    /* HERO PAGE */
+    #page-hero {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%)
+    }
+
+    .hero-content {
+      text-align: center;
+      z-index: 2
+    }
+
+    .hero-content h1 {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(42px, 8vw, 80px);
+      background: linear-gradient(135deg, var(--primary), #c084fc, var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: floatTitle 3s ease-in-out infinite;
+      margin-bottom: 12px
+    }
+
+    .hero-content p {
+      font-size: clamp(16px, 3vw, 22px);
+      color: rgba(255, 255, 255, 0.7);
+      font-weight: 300;
+      letter-spacing: 1px
+    }
+
+    .hero-content .subtitle {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(20px, 4vw, 32px);
+      color: var(--primary);
+      margin-top: 8px
+    }
+
+    @keyframes floatTitle {
+
+      0%,
+      100% {
+        transform: translateY(0)
+      }
+
+      50% {
+        transform: translateY(-10px)
+      }
+    }
+
+    /* PARTICLES */
+    .particle {
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 1;
+      animation: drift linear infinite
+    }
+
+    @keyframes drift {
+      0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0
+      }
+
+      10% {
+        opacity: 1
+      }
+
+      90% {
+        opacity: 1
+      }
+
+      100% {
+        transform: translateY(-10vh) rotate(720deg);
+        opacity: 0
+      }
+    }
+
+    /* CARDS */
+    .page-inner {
+      max-width: 1000px;
+      width: 90%;
+      margin: 0 auto;
+      padding: 30px 0 60px
+    }
+
+    .page-inner h2 {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(32px, 5vw, 50px);
+      text-align: center;
+      margin-bottom: 30px;
+      background: linear-gradient(135deg, var(--primary), #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent
+    }
+
+    .memory-card {
+      background: var(--glass);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      padding: 28px;
+      margin-bottom: 24px;
+      transition: .4s;
+      position: relative;
+      overflow: hidden
+    }
+
+    .memory-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.04), transparent);
+      transition: .6s
+    }
+
+    .memory-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(232, 160, 191, 0.15);
+      border-color: rgba(232, 160, 191, 0.2)
+    }
+
+    .memory-card:hover::before {
+      left: 100%
+    }
+
+    .memory-card h3 {
+      color: var(--primary);
+      font-size: 20px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .memory-card p {
+      color: rgba(255, 255, 255, 0.7);
+      line-height: 1.8;
+      font-size: 15px
+    }
+
+    .memory-card img {
+      width: 100%;
+      border-radius: 14px;
+      margin-bottom: 16px;
+      object-fit: cover;
+      max-height: 300px
+    }
+
+    /* GALLERY */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px
+    }
+
+    .gallery-item {
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      aspect-ratio: 4/3;
+      transition: .4s
+    }
+
+    .gallery-item:hover {
+      transform: scale(1.03);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4)
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: .4s
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.08)
+    }
+
+    .gallery-item .overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 16px;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+      opacity: 0;
+      transition: .4s;
+      transform: translateY(10px)
+    }
+
+    .gallery-item:hover .overlay {
+      opacity: 1;
+      transform: translateY(0)
+    }
+
+    .gallery-item .overlay p {
+      font-size: 14px;
+      color: #fff
+    }
+
+    /* QUOTES */
+    .quote-card {
+      text-align: center;
+      padding: 40px 30px;
+      background: linear-gradient(135deg, rgba(232, 160, 191, 0.08), rgba(124, 58, 237, 0.08));
+      border: 1px solid rgba(232, 160, 191, 0.12);
+      border-radius: 24px;
+      margin-bottom: 24px;
+      transition: .4s
+    }
+
+    .quote-card:hover {
+      transform: scale(1.02);
+      border-color: rgba(232, 160, 191, 0.3)
+    }
+
+    .quote-card .emoji {
+      font-size: 40px;
+      margin-bottom: 14px
+    }
+
+    .quote-card blockquote {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(20px, 3vw, 28px);
+      color: rgba(255, 255, 255, 0.85);
+      line-height: 1.6;
+      font-style: italic
+    }
+
+    .quote-card cite {
+      display: block;
+      margin-top: 12px;
+      color: var(--primary);
+      font-size: 14px;
+      font-weight: 600
+    }
+
+    /* GUESTBOOK */
+    .guestbook-form {
+      background: var(--glass);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      padding: 28px;
+      margin-bottom: 24px
+    }
+
+    .guestbook-form input,
+    .guestbook-form textarea {
+      width: 100%;
+      padding: 14px 18px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      color: #fff;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 15px;
+      margin-bottom: 14px;
+      transition: .3s;
+      resize: vertical
+    }
+
+    .guestbook-form input:focus,
+    .guestbook-form textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 16px rgba(232, 160, 191, 0.2)
+    }
+
+    .guestbook-form button {
+      padding: 14px 36px;
+      border: none;
+      border-radius: 30px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #fff;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .3s;
+      width: 100%;
+      position: relative;
+      overflow: hidden
+    }
+
+    .guestbook-form button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(232, 160, 191, 0.4)
+    }
+
+    .guest-msg {
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 14px;
+      border-left: 3px solid var(--primary)
+    }
+
+    .guest-msg .name {
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 15px;
+      margin-bottom: 4px
+    }
+
+    .guest-msg .text {
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 14px;
+      line-height: 1.6
+    }
+
+    .guest-msg .time {
+      color: rgba(255, 255, 255, 0.3);
+      font-size: 12px;
+      margin-top: 6px
+    }
+
+    /* LIGHTBOX */
+    #lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.92);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      backdrop-filter: blur(8px)
+    }
+
+    #lightbox.show {
+      display: flex
+    }
+
+    #lightbox img {
+      max-width: 90%;
+      max-height: 85vh;
+      border-radius: 16px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+      animation: zoomIn .4s ease
+    }
+
+    @keyframes zoomIn {
+      from {
+        transform: scale(0.8);
+        opacity: 0
+      }
+
+      to {
+        transform: scale(1);
+        opacity: 1
+      }
+    }
+
+    /* SCROLLBAR */
+    .page::-webkit-scrollbar {
+      width: 6px
+    }
+
+    .page::-webkit-scrollbar-track {
+      background: transparent
+    }
+
+    .page::-webkit-scrollbar-thumb {
+      background: var(--primary);
+      border-radius: 3px
+    }
+
+    /* MUSIC BTN */
+    #musicBtn {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 100;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: 2px solid var(--primary);
+      background: rgba(26, 26, 46, 0.8);
+      backdrop-filter: blur(8px);
+      color: var(--primary);
+      font-size: 22px;
+      cursor: pointer;
+      transition: .3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden
+    }
+
+    #musicBtn:hover {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(232, 160, 191, 0.4)
+    }
+
+    #musicBtn.playing {
+      animation: pulse 1.5s infinite
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        box-shadow: 0 0 0 0 rgba(232, 160, 191, 0.4)
+      }
+
+      50% {
+        box-shadow: 0 0 0 12px rgba(232, 160, 191, 0)
+      }
+    }
+
+    /* === EFFECTS.JS ANIMATIONS === */
+    @keyframes petalFall {
+      0% {
+        transform: translateY(-30px) rotate(0deg);
+        opacity: 0
+      }
+
+      10% {
+        opacity: 0.8
+      }
+
+      90% {
+        opacity: 0.5
+      }
+
+      100% {
+        transform: translateY(100vh) rotate(480deg);
+        opacity: 0
+      }
+    }
+
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(35px);
+      transition: opacity 0.7s ease, transform 0.7s ease
+    }
+
+    .reveal-on-scroll.revealed {
+      opacity: 1;
+      transform: translateY(0)
+    }
+
+    @keyframes rippleAnim {
+      from {
+        transform: scale(0);
+        opacity: 1
+      }
+
+      to {
+        transform: scale(4);
+        opacity: 0
+      }
+    }
+
+    @keyframes confettiBurst {
+      0% {
+        transform: translate(0, 0) scale(1) rotate(0deg);
+        opacity: 1
+      }
+
+      100% {
+        transform: translate(var(--tx), var(--ty)) scale(0.3) rotate(720deg);
+        opacity: 0
+      }
+    }
+
+    @keyframes gradientShift {
+      0% {
+        background-position: 0% 50%
+      }
+
+      50% {
+        background-position: 100% 50%
+      }
+
+      100% {
+        background-position: 0% 50%
+      }
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(0.5);
+        opacity: 1
+      }
+
+      100% {
+        transform: translateY(-120px) scale(1.6);
+        opacity: 0
+      }
+    }
+
+    /* === CINEMATIC ANIMATIONS === */
+    @keyframes bokehFloat {
+
+      0%,
+      100% {
+        transform: translate(0, 0) scale(1)
+      }
+
+      25% {
+        transform: translate(40px, -25px) scale(1.15)
+      }
+
+      50% {
+        transform: translate(-25px, 35px) scale(0.85)
+      }
+
+      75% {
+        transform: translate(25px, 15px) scale(1.08)
+      }
+    }
+
+    @keyframes firefly {
+
+      0%,
+      100% {
+        opacity: 0;
+        transform: translate(0, 0) scale(1)
+      }
+
+      15% {
+        opacity: 0.9
+      }
+
+      35% {
+        opacity: 0.2;
+        transform: translate(-50px, -35px) scale(1.4)
+      }
+
+      55% {
+        opacity: 0.8;
+        transform: translate(40px, -70px) scale(0.7)
+      }
+
+      75% {
+        opacity: 0.3;
+        transform: translate(-25px, -45px) scale(1.15)
+      }
+    }
+
+    @keyframes cinematicWordReveal {
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0)
+      }
+    }
+
+    .ken-burns {
+      animation: kenBurns 14s ease-in-out infinite alternate;
+      transform-origin: center center
+    }
+
+    .gallery-item:hover .ken-burns {
+      animation-play-state: paused
+    }
+
+    @keyframes kenBurns {
+      0% {
+        transform: scale(1) translateX(0)
+      }
+
+      100% {
+        transform: scale(1.1) translateX(-8px)
+      }
+    }
+
+    /* === RESPONSIVE & MOBILE COMPATIBILITY === */
+    .page:not(#page-hero) {
+      align-items: flex-start;
+    }
+
+    @media (max-width: 768px) {
+      #nav {
+        justify-content: flex-start;
+        overflow-x: auto;
+        white-space: nowrap;
+        padding: 12px 8px;
+        gap: 6px;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      #nav::-webkit-scrollbar {
+        display: none;
+      }
+
+      .nav-btn {
+        flex-shrink: 0;
+        padding: 8px 14px;
+        font-size: 13px;
+      }
+
+      .page {
+        padding-top: 65px;
+      }
+
+      .page-inner {
+        width: 92%;
+        padding: 20px 0 90px;
+      }
+
+      .page-inner h2 {
+        font-size: clamp(28px, 6vw, 38px);
+        margin-bottom: 20px;
+      }
+
+      .memory-card {
+        padding: 18px;
+        margin-bottom: 16px;
+        border-radius: 16px;
+      }
+
+      .memory-card h3 {
+        font-size: 18px;
+      }
+
+      .memory-card p {
+        font-size: 14px;
+        line-height: 1.6;
+      }
+
+      .quote-card {
+        padding: 24px 16px;
+        margin-bottom: 16px;
+        border-radius: 18px;
+      }
+
+      .quote-card .emoji {
+        font-size: 32px;
+        margin-bottom: 8px;
+      }
+
+      .quote-card blockquote {
+        font-size: clamp(16px, 2.5vw, 22px);
+      }
+
+      .guestbook-form {
+        padding: 16px;
+        border-radius: 16px;
+      }
+
+      .guestbook-form input,
+      .guestbook-form textarea {
+        padding: 10px 14px;
+        font-size: 14px;
+        margin-bottom: 10px;
+      }
+
+      .guestbook-form button {
+        padding: 12px 24px;
+        font-size: 15px;
+      }
+
+      .guest-msg {
+        padding: 14px;
+        border-radius: 12px;
+      }
+
+      .guest-msg .name {
+        font-size: 14px;
+      }
+
+      .guest-msg .text {
+        font-size: 13px;
+      }
+
+      #musicBtn {
+        bottom: 16px;
+        right: 16px;
+        width: 44px;
+        height: 44px;
+        font-size: 18px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .gallery-grid {
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        gap: 12px;
+      }
+
+      .gallery-item {
+        border-radius: 12px;
+      }
+
+      .gallery-item .overlay {
+        padding: 8px;
+      }
+
+      .gallery-item .overlay p {
+        font-size: 11px;
+        line-height: 1.3;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav id="nav">
+    <button class="nav-btn active" data-page="page-hero" id="btn-hero">🏠 Trang Chủ</button>
+
+    <button class="nav-btn" data-page="page-gallery" id="btn-gallery">📸 Kỉ Niệm</button>
+    <button class="nav-btn" data-page="page-quotes" id="btn-quotes">💭 Lời Nhắn</button>
+    <button class="nav-btn" data-page="page-guestbook" id="btn-guestbook">📝 Sổ Lưu Bút</button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="page active" id="page-hero">
+    <div class="hero-content">
+      <h1>Thanh Xuân Học Trò</h1>
+      <p>✦ Nơi lưu giữ những kỉ niệm đẹp nhất của tuổi học trò ✦</p>
+      <p class="subtitle">~ Một thời để nhớ, một thời để thương ~</p>
+    </div>
+  </section>
+
+
+
+  <!-- GALLERY -->
+  <section class="page" id="page-gallery">
+    <div class="page-inner">
+      <h2>📸 Bộ Sưu Tập Kỉ Niệm</h2>
+      <div class="gallery-grid">
+        <div class="gallery-item" onclick="openLightbox(this)"><img src="kn_lop_hoc.jpg"
+            alt="Cả lớp chụp ảnh cùng cô giáo">
+          <div class="overlay">
+            <p>💐 Tri ân cô giáo — Những bó hoa, chiếc bánh và khung ảnh kỉ niệm, tất cả gói ghém tình cảm của cả lớp
+              dành cho người đã dìu dắt chúng em</p>
+          </div>
+        </div>
+        <div class="gallery-item" onclick="openLightbox(this)"><img src="kn_san_truong.jpg"
+            alt="Cả lớp chụp ảnh trước sân trường">
+          <div class="overlay">
+            <p>🏫 Mái trường thân yêu — Nơi in dấu bao bước chân tuổi thơ, nơi mỗi góc sân đều chứa đầy tiếng cười và kỉ
+              niệm</p>
+          </div>
+        </div>
+        <div class="gallery-item" onclick="openLightbox(this)"><img src="kn_hoi_cho.jpg" alt="Hội chợ ẩm thực">
+          <div class="overlay">
+            <p>🍜 Hội chợ ẩm thực — Cùng nhau thưởng thức những món ngon, chia sẻ từng miếng ăn, đó là hương vị của tình
+              bạn</p>
+          </div>
+        </div>
+        <div class="gallery-item" onclick="openLightbox(this)"><img src="kn_van_nghe.jpg"
+            alt="Biểu diễn văn nghệ Ngày Nhà giáo">
+          <div class="overlay">
+            <p>💃 Rực rỡ sân khấu — Những điệu múa uyển chuyển trong ngày kỷ niệm Nhà giáo Việt Nam, mỗi bước nhảy là
+              lời tri ân từ trái tim</p>
+          </div>
+        </div>
+        <div class="gallery-item" onclick="openLightbox(this)"><img src="kn_trung_thu.jpg" alt="Lễ hội Trung thu">
+          <div class="overlay">
+            <p>🎑 Vui Tết Trung thu — Những bộ trang phục rực rỡ, đèn lồng lung linh và nụ cười tỏa nắng của tuổi thơ
+              hồn nhiên</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTES -->
+  <section class="page" id="page-quotes">
+    <div class="page-inner">
+      <h2>💭 Lời Nhắn Thời Học Trò</h2>
+      <div class="quote-card">
+        <div class="emoji">🌸</div>
+        <blockquote>"Tuổi học trò là khoảng thời gian đẹp nhất, nơi ta được là chính mình, được yêu thương và được mơ
+          ước."</blockquote><cite>— Nhật ký tuổi 14</cite>
+      </div>
+      <div class="quote-card">
+        <div class="emoji">📖</div>
+        <blockquote>"Tạm biệt nhé, những trang vở còn thơm mùi mực, những giờ ra chơi ồn ào và cả người bạn ngồi cạnh."
+        </blockquote><cite>— Mùa hạ cuối cùng</cite>
+      </div>
+      <div class="quote-card">
+        <div class="emoji">💫</div>
+        <blockquote>"Thanh xuân là khi ta cười không cần lý do, khóc chẳng cần giấu, và tin rằng tình bạn sẽ mãi không
+          phai."</blockquote><cite>— Bạn thân mãi mãi</cite>
+      </div>
+    </div>
+  </section>
+
+  <!-- GUESTBOOK -->
+  <section class="page" id="page-guestbook">
+    <div class="page-inner">
+      <h2>📝 Sổ Lưu Bút</h2>
+      <div class="guestbook-form">
+        <input type="text" id="guestName" placeholder="✏️ Tên của bạn...">
+        <textarea id="guestMsg" rows="4" placeholder="💌 Viết lời nhắn của bạn tại đây..."></textarea>
+        <button onclick="addGuestMsg()" id="submitGuestbook">Gửi Lời Nhắn 💕</button>
+      </div>
+      <div id="guestList"></div>
+    </div>
+  </section>
+
+  <!-- LIGHTBOX -->
+  <div id="lightbox" onclick="closeLightbox()"><img src="" alt="Preview"></div>
+
+  <!-- MUSIC TOGGLE -->
+  <button id="musicBtn" onclick="toggleMusic()" title="Bật/Tắt nhạc">🎵</button>
+
+  <script>
+    // === PAGE TRANSITIONS ===
+    const pages = document.querySelectorAll('.page');
+    const btns = document.querySelectorAll('.nav-btn');
+    let currentPage = 'page-hero';
+    let currentIdx = 0;
+
+    btns.forEach((btn, i) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.page;
+        if (target === currentPage) return;
+        const targetIdx = [...btns].findIndex(b => b.dataset.page === target);
+        const dir = targetIdx > currentIdx ? 'left' : 'right';
+
+        // Exit current
+        const cur = document.getElementById(currentPage);
+        cur.classList.remove('active');
+        cur.classList.add(dir === 'left' ? 'exit-left' : 'exit-right');
+        setTimeout(() => cur.classList.remove('exit-left', 'exit-right'), 700);
+
+        // Enter new
+        const next = document.getElementById(target);
+        next.style.transform = dir === 'left' ? 'translateX(60px) scale(0.95)' : 'translateX(-60px) scale(0.95)';
+        requestAnimationFrame(() => {
+          next.classList.add('active');
+          next.style.transform = '';
+        });
+
+        btns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentPage = target;
+        currentIdx = targetIdx;
+      });
+    });
+
+    // === PARTICLES ===
+    function createParticles() {
+      const colors = ['rgba(232,160,191,0.6)', 'rgba(192,132,252,0.5)', 'rgba(245,158,11,0.4)', 'rgba(255,255,255,0.3)'];
+      const shapes = ['🌸', '✨', '💫', '🌺', '⭐'];
+      for (let i = 0; i < 25; i++) {
+        const p = document.createElement('div');
+        const useEmoji = Math.random() > 0.5;
+        if (useEmoji) {
+          p.textContent = shapes[Math.floor(Math.random() * shapes.length)];
+          p.style.cssText = `position:fixed;pointer-events:none;z-index:1;font-size:${8 + Math.random() * 16}px;left:${Math.random() * 100}%;animation:drift ${8 + Math.random() * 15}s linear infinite;animation-delay:${Math.random() * 10}s;opacity:0`;
+        } else {
+          p.className = 'particle';
+          p.style.cssText = `width:${3 + Math.random() * 6}px;height:${3 + Math.random() * 6}px;background:${colors[Math.floor(Math.random() * colors.length)]};left:${Math.random() * 100}%;animation-duration:${8 + Math.random() * 15}s;animation-delay:${Math.random() * 10}s`;
+        }
+        document.body.appendChild(p);
+      }
+    }
+    createParticles();
+
+
+
+    // === LIGHTBOX ===
+    function openLightbox(el) {
+      const lb = document.getElementById('lightbox');
+      lb.querySelector('img').src = el.querySelector('img').src;
+      lb.classList.add('show');
+    }
+    function closeLightbox() { document.getElementById('lightbox').classList.remove('show') }
+
+    // === GUESTBOOK (localStorage) ===
+    function loadGuests() {
+      const list = JSON.parse(localStorage.getItem('guestbook') || '[]');
+      const container = document.getElementById('guestList');
+      container.innerHTML = list.map(g => `<div class="guest-msg"><div class="name">${g.name}</div><div class="text">${g.msg}</div><div class="time">${g.time}</div></div>`).join('');
+    }
+    function addGuestMsg() {
+      const name = document.getElementById('guestName').value.trim();
+      const msg = document.getElementById('guestMsg').value.trim();
+      if (!name || !msg) return alert('Hãy điền đầy đủ tên và lời nhắn nhé! 💕');
+      const list = JSON.parse(localStorage.getItem('guestbook') || '[]');
+      list.unshift({ name, msg, time: new Date().toLocaleString('vi-VN') });
+      localStorage.setItem('guestbook', JSON.stringify(list));
+      document.getElementById('guestName').value = '';
+      document.getElementById('guestMsg').value = '';
+      loadGuests();
+    }
+    loadGuests();
+
+    // === MUSIC ===
+    let music = null, playing = false;
+    function toggleMusic() {
+      if (!music) { music = new Audio('có hẹn với thanh xuân - MONSTAR - official music video - YouTube.mp3'); music.loop = true; music.volume = 0.3 }
+      if (playing) { music.pause(); document.getElementById('musicBtn').classList.remove('playing'); document.getElementById('musicBtn').textContent = '🎵' }
+      else { music.play().catch(() => { }); document.getElementById('musicBtn').classList.add('playing'); document.getElementById('musicBtn').textContent = '🔊' }
+      playing = !playing;
+    }
+
+    // === KEYBOARD NAV ===
+    document.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight' && currentIdx < btns.length - 1) btns[currentIdx + 1].click();
+      if (e.key === 'ArrowLeft' && currentIdx > 0) btns[currentIdx - 1].click();
+      if (e.key === 'Escape') closeLightbox();
+    });
+  </script>
+
+  <script src="effects.js"></script>
+  <script src="cinema.js"></script>
+</body>
+
+</html>
